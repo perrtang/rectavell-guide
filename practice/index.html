@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectavell 長截圖測試頁</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f3f2ee; color: #232320; font: 16px/1.5 system-ui, sans-serif }
+  main { width: min(900px, calc(100% - 32px)); margin: 28px auto }
+  h1,p { margin: 0 0 12px }
+  .grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px }
+  .region { height: 270px; overflow: scroll; border: 2px solid #71716b; background: #fff; scrollbar-gutter: stable }
+  .sticky { position: sticky; top: 0; z-index: 1; padding: 9px 12px; background: #ffdb76; font-weight: 700 }
+  .wide { width: 760px }
+  .row { display: flex }
+  .cell { flex: 1; min-height: 56px; padding: 16px 10px; border-bottom: 1px solid #c3c6bf }
+  .row:nth-child(even) { background: #e1eee4 }
+  .floating { position: fixed; right: 18px; bottom: 18px; padding: 10px; background: #dc9cf8; border: 0 }
+  .page-row { height: 95px; margin-top: 12px; padding: 20px; background: #e1e0da }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr } }
+</style>
+<main>
+  <h1>Rectavell 長截圖測試頁</h1>
+  <p>在 Chrome 按 ⌃⌘8，點一下視窗，再點左側清單的捲軸或「自動截到底」，可擷取第 01 到 18 列。</p>
+  <div class="grid">
+    <section class="region" id="list" aria-label="垂直清單" tabindex="0">
+      <div class="sticky">清單頁首，只應出現一次</div>
+      <div id="list-rows"></div>
+    </section>
+    <section class="region" id="table" aria-label="雙向表格" tabindex="0">
+      <div class="wide">
+        <div class="sticky">雙向表格</div>
+        <div id="table-rows"></div>
+      </div>
+    </section>
+  </div>
+  <div id="page-rows"></div>
+</main>
+<button type="button" class="floating" onclick="window.scrollTo(0, 0)">返回頂端</button>
+<script>
+  const range = count => Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, "0"));
+  document.querySelector("#list-rows").innerHTML = range(18).map(row =>
+    `<div class="row"><div class="cell">清單第 ${row} 列</div></div>`).join("");
+  document.querySelector("#table-rows").innerHTML = range(12).map(row =>
+    `<div class="row">${range(5).map(col => `<div class="cell">${row} / ${col}</div>`).join("")}</div>`).join("");
+  document.querySelector("#page-rows").innerHTML = range(11).map(row =>
+    `<div class="page-row">外層網頁第 ${row} 節</div>`).join("");
+</script>
+</html>
