@@ -21,11 +21,19 @@ ol,ul{padding-inline-start:1.4em}
 figure{margin:20px 0 0}
 figure img{display:block;max-width:100%;height:auto;border-radius:6px}
 code{padding:2px 4px;background:#e8ebe7;border-radius:4px;overflow-wrap:anywhere}
+.privacy-sample{margin:24px 0;padding:22px clamp(16px,4vw,32px);background:#fff;border:1px solid #cbd6d0;border-radius:12px}
+.privacy-sample figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;flex-wrap:wrap;color:#12564e}
+.privacy-sample small{font-size:14px;color:#51645c}
+.privacy-sample dl{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:baseline;gap:10px 22px;border-top:1px solid #dce3de;margin:14px 0 0;padding:16px 0 0}
+.privacy-sample dt{font-size:15px;color:#51645c}
+.privacy-sample dd{margin:0;font-size:clamp(17px,2.6vw,22px);line-height:1.4;font-weight:550;overflow-wrap:anywhere}
+#auto-privacy{scroll-margin-top:28px}
+@media(max-width:560px){.privacy-sample dl{grid-template-columns:1fr;gap:2px}.privacy-sample dt:not(:first-child){margin-top:10px}}
 </style>
 </head>
 <body><main>
 <h1>Rectavell 使用手冊</h1>
-<p>適用於 macOS 14 以上的 0.3.98 一般開發版，以及Chrome 獨立擴充功能 0.2.0 開發版。先從「開始擷取」操作。標為「規劃」的項目會在後續版本提供。</p><nav aria-label="章節"><a href="#chapter-1">開始擷取</a><a href="#chapter-2">捲動截圖</a><a href="#chapter-3">截圖後製與輸出</a><a href="#chapter-4">釘選範圍與標註範本</a><a href="#chapter-5">畫布與輸出樣式（規劃）</a><a href="#chapter-6">Chrome 指定分頁錄影</a><a href="#chapter-7">Windows 原生版（候選平台）</a></nav>
+<p>適用於 macOS 14 以上的 Rectavell 與 Chrome 獨立擴充功能。自動隱私模式需使用 Mac 版 0.3.207 或更新版本。先從「開始擷取」操作。標為「規劃」的項目會在後續版本提供。</p><nav aria-label="章節"><a href="#chapter-1">開始擷取</a><a href="#chapter-2">捲動截圖</a><a href="#auto-privacy">自動隱私模式</a><a href="#chapter-3">截圖後製與輸出</a><a href="#chapter-4">釘選範圍與標註範本</a><a href="#chapter-5">畫布與輸出樣式（規劃）</a><a href="#chapter-6">Chrome 指定分頁錄影</a><a href="#chapter-7">Windows 原生版（候選平台）</a></nav>
 <section id="chapter-1"><h2>開始擷取</h2>
 <p>首次開啟 App 時，依 macOS 提示允許螢幕錄製。將滑鼠停在選單列的剪刀圖示上，可看到 Rectavell 名稱和操作提示。左鍵點該圖示，或按 <strong>⌃⌘4</strong> 開始智慧框選。按 <strong>⌃⌘6</strong> 叫出上次的自訂範圍。從選框旁的圖釘，或 ⌃⌘5 面板的「快速套用自訂範圍」，可打開最近範圍與永久釘選清單。滑過可暫時預覽，單擊可選定，雙擊或點「套用」後回到編輯，最後按 Enter 複製並退出。按 ⌃⌘3 預覽全螢幕截圖。按 ⌃⌘7 以新畫面叫回上一次完成且有標註的範圍和標註，支援自訂範圍、視窗和全螢幕。若原視窗已關閉或全螢幕擷取的顯示器配置不同，會提示原因。這些模式都會顯示後製工具列，也都可再按 ⌃⌘4 回到同一輪凍結畫面重選，重選時不會寫入剪貼簿。你可先標註，也可按一次 Enter 直接複製到剪貼簿並退出。按 Shift＋Enter 可開啟下載視窗。按 ⌃⌘5 或右鍵點選單列圖示可開啟工具面板。面板最上方是截區域、截視窗和截全螢幕。面板開啟時可點按按鈕，或單按 1、2、3 啟動。其他截圖入口在下方。右上角齒輪圖示「設定」可叫回已儲存範圍、打開操作手冊或啟動 Chrome 擴充功能長圖。按齒輪左側的鍵盤圖示「快速鍵清單」會切換到完整的分組清單，可直接點擊上方的擷取項目。框選和後製的按鍵提示會在相應操作階段使用。按「返回功能選單」或 Esc 即可回到原本的截圖選單。開啟 ⌃⌘5 功能面板可在 Rectavell 名稱旁查看版本。點選右上角齒輪內的「操作手冊」，或快速鍵清單上方的「操作手冊」，即可開啟隨 App 附上的手冊。手冊視窗上方的「開啟線上版」可前往公開版本。之後加入錄影時，也會從這個面板啟動。按 ⌃⌘3、⌃⌘4、⌃⌘6、⌃⌘7 或 ⌃⌘8 擷取時，會先凍結當下的畫面。取用桌面畫面時，包含當時顯示的下拉選單及已開啟的 Rectavell 面板。要排除自己的面板，可先按 ⌃⌘5 收起再框選。從右上角齒輪圖示「設定」的「快捷鍵設定」可各自修改六組按鍵。按 ⌃⌘8 可直接進入捲動截圖，面板開啟時也可用 4。若新組合無法註冊，原快捷鍵會保留。 智慧框選啟動時會凍結桌面，自訂範圍直接取用凍結的畫面。單一視窗會在確認時另行擷取獨立視窗，捲動截圖則使用即時內容。開始拖曳或選定範圍後，框外會變暗，所選區域保持原亮度。</p>
 <ul>
@@ -61,7 +69,21 @@ code{padding:2px 4px;background:#e8ebe7;border-radius:4px;overflow-wrap:anywhere
 <figure><img src="assets/auto-scroll-list.png" alt="測試清單亮框下方的自動截到底按鈕" width="385" height="342"><figcaption>點清單、右側捲軸或框旁的「自動截到底」即可開始。</figcaption></figure>
 <h3>Chrome 擴充功能模式</h3>
 <p>需要自動找捲動容器、擷取可見區，或處理雙向捲動時，可在 Rectavell 功能面板的齒輪圖示「設定」選「Chrome 擴充功能長圖」。每個使用這個模式的 Chrome Profile 都要先載入擴充功能並允許網站存取。開發版安裝方式為到 <code>chrome://extensions/</code> 啟用開發人員模式，選「載入未封裝項目」，指定專案的 <code>chrome-extension</code> 資料夾。從 Mac 啟動後，可以按「選整個網頁」，或點容器的捲軸或內容，再選「截完整內容」或「只截可見區」。</p>
-</section><section id="chapter-3"><h2>截圖後製與輸出</h2>
+</section><section id="auto-privacy">
+<h2>自動隱私模式</h2>
+<p><strong>框選的同時，讓 Rectavell 幫你遮住個資。</strong>按 <strong>⌃⌘5</strong>，從齒輪「設定」開啟「自動隱私模式」。接著按 <strong>⌃⌘4</strong>，從下方的專案名稱慢慢往下框到電子郵件。</p>
+<figure class="privacy-sample">
+<figcaption><strong>專案聯絡資料</strong><small>虛構資料，供框選練習</small></figcaption>
+<dl><dt>專案</dt><dd>年度展覽手冊</dd>
+<dt>聯絡電話</dt><dd>+1 202-555-0147</dd>
+<dt>電子郵件</dt><dd>alex.demo@example.com</dd></dl>
+</figure>
+<p>使用預設項目時，專案名稱會保留，偵測到的電話和電子郵件會各自加上馬賽克。點選一塊按 <strong>Delete</strong> 即可移除，按 <strong>⌘Z</strong> 復原。按 Enter 或點框外可完成截圖。若還在辨識，會等遮蓋完成再輸出。</p>
+<p>這項免費功能自 Mac 版 0.3.207 起提供，預設關閉。只想處理這一張，可打開後製工具列的「馬賽克」面板，按「自動馬賽克」。兩種方式都會沿用「設定」裡的「自動馬賽克項目」。</p>
+<p>開啟模式後，Rectavell 會在這台 Mac 上分析凍結畫面，只在選框內套用遮蓋。文字太小或格式特殊時可能漏掉，分享前請檢查，必要時用實色遮蓋補框。</p>
+<p><a href="../privacy/">比較原圖與自動遮蓋結果</a></p>
+</section>
+<section id="chapter-3"><h2>截圖後製與輸出</h2>
 <p>截圖成功後，單列工具列會出現在原選框旁。自訂範圍和單一視窗進入後製時保留原框的位置和大小。單一視窗可拖曳邊角控制點裁切或拉回，裁切範圍以原視窗為上限。滑過圖示可看提示。介面語言預設跟隨系統。按 ⌃⌘5，再從右上角齒輪的「介面語言」切換繁體中文或 English。功能提示會一起切換，重新開啟時保留選擇。按住工具列拖曳可換邊，App 會記住最後停靠的邊緣。停靠上、下時橫排，停靠左、右時直排。當外部空間不足時，工具列可移入框內，輸出仍是乾淨的圖像。從設定可調整選框顏色與粗細，預設為系統藍色。 在「輸出效果」開啟陰影，展開後可設定模糊、不透明度和水平、垂直位移。也可直接拖曳外框外可見的陰影調整方向與距離。加上可見陰影時，PNG 四周會保留額外透明邊界。</p>
 <ul>
 <li><strong>標註</strong>　馬賽克、實色遮蓋、方框、圓形、三角形、星形、線條、自由筆、箭頭及文字。自由筆以不規則線條標示，緊接在線條工具後；文字圖示是 T。每張截圖預設從方框、紅色及初始樣式開始。按 ⌃⌘5，點右上角齒輪圖示「設定」，再開啟「開始後製時」，可自訂預設工具、HEX 色彩，或改為沿用上次的工具、色彩與樣式。新增標註後會選中新元素，可直接調整。點選框內的空白處可取消選取。</li>
